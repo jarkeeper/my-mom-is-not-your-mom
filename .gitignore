@@ -9,3 +9,6 @@ cache/
 .DS_Store
 .context/
 .gstack/
+local/
+data/labels/private/
+results/private/

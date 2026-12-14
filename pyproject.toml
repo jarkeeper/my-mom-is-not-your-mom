@@ -1,0 +1,16 @@
+[project]
+name = "mymom"
+version = "0.0.0"
+description = "A benchmark for false merges of speaker-relative references in agent memory systems"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.uv]
+package = false
