@@ -41,7 +41,8 @@ for _var, _value in {
 
 
 def _workdir(arm: str, hid: str) -> Path:
-    d = WORK / arm / hid
+    """A fresh folder for one history's store, under the set being run, so two sets sharing ids never collide."""
+    d = WORK / os.environ.get("MYMOM_SET", "unnamed") / arm / hid
     if d.exists():
         shutil.rmtree(d)
     d.mkdir(parents=True)

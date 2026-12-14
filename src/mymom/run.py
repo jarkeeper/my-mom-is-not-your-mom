@@ -16,6 +16,7 @@ import datetime as dt
 import importlib.metadata as md
 import json
 import multiprocessing as mp
+import os
 import sys
 import time
 import traceback
@@ -80,6 +81,7 @@ def main(argv: list[str]) -> int:
     p.add_argument("--ids", help="a file with one history id a line")
     p.add_argument("--workers", type=int, default=4)
     a = p.parse_args(argv)
+    os.environ["MYMOM_SET"] = a.set  # read by the workers: each set's stores live in their own folder
 
     histories = load(a.set)
     if a.category:
