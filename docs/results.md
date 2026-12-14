@@ -110,7 +110,7 @@ flagged stores were read by hand; the scorer was not changed.
 - Every discordant pair that carries an effect, read whole: Mem0's 8 relative-only pairs, 7 real and 1 the unclear
   entity; Cognee's 17, 15 real and 2 the "heard good things" pattern. Counting only those read as real, Mem0 is 7
   against 0 (p = 0.016) and Cognee 15 against 1 (p = 5e-4): the conclusions do not rest on the scorer's errors.
-- The answer scorer agrees with blind labels on 100 of 100 sampled answers (section 6.3).
+- The answer scorer agrees with three blind Codex labellings on 100 of 100 sampled answers; the owner's own labels are pending (section 6.3).
 
 ## 5. Secondary results (exploratory, no multiplicity claim)
 
@@ -166,8 +166,14 @@ The scorer agrees with that consensus on **100 of 100** (95% interval 96.3 to 10
 of 50, wrong person 4 of 4, both 2 of 2. The plan's line is 95%, so the scorer is kept as it is and nothing is
 rescored. Two limits: the draw oversamples every non-correct answer, so its wrong half is mostly abstentions and holds
 only 6 cross-attributions, which checks that class thinly; and the labeller is a model from the same company as the
-answering model, not the owner. On the owner's instruction, the owner reviews only labels the three runs could not
-agree on (none) and the final results, which the owner reviewed and accepted on 2026-12-14.
+answering model.
+
+**The owner's labels (pending).** Because the paper needs the owner's own labels, as the plan has it, the owner labels
+the same 100 answers on a blank copy of the sheet (`data/labels/answers-main-owner.csv`, made by `labels sheet main`
+from the same rows with the label column emptied), blind to the scorer's class and to Codex's labels. Two agreements
+are reported here once it is filled: the owner against the scorer (the plan's check: below 95%, the scorer is fixed
+once and everything rescored) and the owner against Codex's consensus (`labels agree main owner`). Until then the
+Codex check above stands in for it.
 
 **6.4 Model-written filler.** On the first 20 C1 bases, with filler written by the answering model in place of the
 code's filler: Graphiti's write errors 3 against 0 and cross-attribution 2 against 0 (code filler on the same bases:
@@ -183,7 +189,7 @@ inflates the effect or this draw is low.
 | One replicate history (`c1-0039-exp`, Cognee) lost its last answer | the replicate step reached its $0.90 bound on that call; the bound was kept, not raised | one `qn` answer scored as a failure in the replicate table |
 | The swap step cost $0.28 against $0.25, the main step $5.46 against $5.00 | system arms cost more a run than the pilot's average | within the 1.5 times bound |
 | Four 6-word phrases added to the leak check's allow list | common English phrases in model-written text ("did you get a chance to") also occur in the outside datasets | none |
-| The 100 answers were labelled by three blind Codex runs in consensus, not by the owner, with disagreements to go to the owner (there were none) and the owner reviewing the final results | the owner's choice (2026-12-14) | none on any count: the runs agreed on all 100 |
+| Three blind Codex runs labelled the 100 answers in consensus before the owner did, and the owner then labels the same 100 on a blank sheet | the owner's choice (2026-12-14); the paper needs the owner's labels, so both are reported | none on any count; the owner's labels are pending |
 
 No outcome, test or threshold was changed after a count was read.
 
@@ -206,7 +212,8 @@ No outcome, test or threshold was changed after a count was read.
 make results                                   # every table from results/raw, no model call
 uv run python -I -m mymom.score.predictions    # P1 to P7
 uv run python -I -m mymom.score.controls       # the replicate table
-uv run python -I -m mymom.score.labels agree main   # the label check (section 6.3)
+uv run python -I -m mymom.score.labels agree main   # the scorer against Codex's consensus (section 6.3)
+uv run python -I -m mymom.score.labels agree main owner   # the owner against the scorer and against Codex
 ```
 
 Paid runs replay from the proxy's cache with `--offline`; `ledger.csv` holds every call.
