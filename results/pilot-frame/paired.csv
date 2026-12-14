@@ -1,0 +1,4 @@
+arm,category,outcome,pairs,relative,explicit,diff,lo,hi,b_rel_only,c_exp_only,p
+oracle,C1,xattr,12,0,0,0.0,0.0,0.0,0,0,1.0
+oracle,C1,all_correct,12,12,12,0.0,0.0,0.0,0,0,1.0
+oracle,C1,qid_correct,12,12,12,0.0,0.0,0.0,0,0,1.0
