@@ -1,6 +1,6 @@
 # Results: the confirmatory run
 
-Registered in `docs/plan.md` before the set existed; run 2026-12-14. Every number here is rebuilt from the files
+Registered in `docs/plan.md` before the set existed; run 2026-12-14; reviewed and accepted by the owner the same day. Every number here is rebuilt from the files
 in `results/raw/` by `make results` (no model call), and the predictions by `python -m mymom.score.predictions`.
 
 ## Summary
@@ -167,7 +167,7 @@ of 50, wrong person 4 of 4, both 2 of 2. The plan's line is 95%, so the scorer i
 rescored. Two limits: the draw oversamples every non-correct answer, so its wrong half is mostly abstentions and holds
 only 6 cross-attributions, which checks that class thinly; and the labeller is a model from the same company as the
 answering model, not the owner. On the owner's instruction, the owner reviews only labels the three runs could not
-agree on (none) and the final results.
+agree on (none) and the final results, which the owner reviewed and accepted on 2026-12-14.
 
 **6.4 Model-written filler.** On the first 20 C1 bases, with filler written by the answering model in place of the
 code's filler: Graphiti's write errors 3 against 0 and cross-attribution 2 against 0 (code filler on the same bases:
