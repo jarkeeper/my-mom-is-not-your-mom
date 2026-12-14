@@ -1,14 +1,18 @@
 {
   "approved": true,
   "approved_on": "2026-12-14",
-  "provider": "openai",
+  "provider": "openrouter",
   "cap_usd": 40.0,
   "chat": {
     "model": "gpt-6-luna",
-    "provider": "openai",
-    "input_per_m": 0.10,
-    "output_per_m": 0.50,
-    "reader_params": {"max_completion_tokens": 2000}
+    "provider": "openrouter",
+    "input_per_m": 0.1,
+    "output_per_m": 0.5,
+    "reader_params": {
+      "max_completion_tokens": 2000
+    },
+    "env": "OPENROUTER",
+    "upstream_model": "openai/gpt-6-luna"
   },
   "embedding": {
     "model": "text-embedding-3-small",
