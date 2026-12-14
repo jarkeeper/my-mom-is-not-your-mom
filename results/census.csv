@@ -1,0 +1,16 @@
+metric,numerator,denominator,value,draft value,status
+friends: annotated mentions,50793,,50793,50793,REPRODUCED
+friends: first person singular share,17175,50793,33.8,33.8,REPRODUCED
+friends: second person share,12344,50793,24.3,24.3,REPRODUCED
+friends: first person plural share,2779,50793,5.5,5.5,REPRODUCED
+friends: the three persons together,32298,50793,63.6,63.6,REPRODUCED
+friends: first person singular refers to the speaker,16699,17054,97.9,97.9,REPRODUCED
+"friends: my + relational noun, one named referent",191,,191,192,DIFFERS
+friends: same-person pairs by phrase alone,233,1612,14.5,14.5,REPRODUCED
+friends: same-person pairs by speaker and phrase,184,325,56.6,56.6,REPRODUCED
+"friends: same-person pairs by speaker, phrase and episode",39,48,81.3,81.2,REPRODUCED
+"friends: parent terms, same-person pairs by relation alone",185,1147,16.1,16.1,REPRODUCED
+"friends: parent terms, same-person pairs by speaker and relation",185,268,69.0,69.0,REPRODUCED
+locomo: turns with my + relation,258,5882,4.4,4.3,DIFFERS
+locomo: conversations where both speakers use one relation,8,10,80.0,80.0,REPRODUCED
+locomo: category-2 questions with relative time in evidence,250,321,77.9,79.1,DIFFERS

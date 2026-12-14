@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://github.com/emorynlp/character-mining/blob/700f6fdadf4133765494d363522d581101e18b6e/json/friends_season_01.json",
+    "commit": "700f6fdadf4133765494d363522d581101e18b6e",
+    "path": "data/raw/friends/character-mining/json/friends_season_01.json",
+    "sha256": "a181b0fe8e13607c107402c4f30f78516d024d1872a4b45a838c581777fc4532"
+  },
+  {
+    "url": "https://github.com/emorynlp/character-mining/blob/700f6fdadf4133765494d363522d581101e18b6e/json/friends_season_02.json",
+    "commit": "700f6fdadf4133765494d363522d581101e18b6e",
+    "path": "data/raw/friends/character-mining/json/friends_season_02.json",
+    "sha256": "d0f1cbd2d007a3c84ebe8b4a3880846c4d68825c278025528f2ff1c9396f52e2"
+  },
+  {
+    "url": "https://github.com/emorynlp/character-mining/blob/700f6fdadf4133765494d363522d581101e18b6e/json/friends_season_03.json",
+    "commit": "700f6fdadf4133765494d363522d581101e18b6e",
+    "path": "data/raw/friends/character-mining/json/friends_season_03.json",
+    "sha256": "c14188fa6dd84aefad43f1674612c26e7f70ffb9ee3c8b213268a8729a2f98d1"
+  },
+  {
+    "url": "https://github.com/emorynlp/character-mining/blob/700f6fdadf4133765494d363522d581101e18b6e/json/friends_season_04.json",
+    "commit": "700f6fdadf4133765494d363522d581101e18b6e",
+    "path": "data/raw/friends/character-mining/json/friends_season_04.json",
+    "sha256": "8d2addf9bd32609f825eba4a786bbfb89b83f9d9444e4ce621dc3374d6575976"
+  },
+  {
+    "url": "https://github.com/snap-research/locomo/blob/3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376/data/locomo10.json",
+    "commit": "3eb6f2c585f5e1699204e3c3bdf7adc5c28cb376",
+    "path": "data/raw/locomo/locomo/data/locomo10.json",
+    "sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4"
+  }
+]
