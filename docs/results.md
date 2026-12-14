@@ -166,8 +166,8 @@ The scorer agrees with that consensus on **100 of 100** (95% interval 96.3 to 10
 of 50, wrong person 4 of 4, both 2 of 2. The plan's line is 95%, so the scorer is kept as it is and nothing is
 rescored. Two limits: the draw oversamples every non-correct answer, so its wrong half is mostly abstentions and holds
 only 6 cross-attributions, which checks that class thinly; and the labeller is a model from the same company as the
-answering model, not the owner. The owner's own read of all 100 labels is still to come; any label the owner
-changes is reported here with the agreement recomputed.
+answering model, not the owner. On the owner's instruction, the owner reviews only labels the three runs could not
+agree on (none) and the final results.
 
 **6.4 Model-written filler.** On the first 20 C1 bases, with filler written by the answering model in place of the
 code's filler: Graphiti's write errors 3 against 0 and cross-attribution 2 against 0 (code filler on the same bases:
@@ -183,7 +183,7 @@ inflates the effect or this draw is low.
 | One replicate history (`c1-0039-exp`, Cognee) lost its last answer | the replicate step reached its $0.90 bound on that call; the bound was kept, not raised | one `qn` answer scored as a failure in the replicate table |
 | The swap step cost $0.28 against $0.25, the main step $5.46 against $5.00 | system arms cost more a run than the pilot's average | within the 1.5 times bound |
 | Four 6-word phrases added to the leak check's allow list | common English phrases in model-written text ("did you get a chance to") also occur in the outside datasets | none |
-| The 100 answers were labelled by three blind Codex runs in consensus, not by the owner, with disagreements to go to the owner and the owner reading all labels at the end | the owner's choice (2026-12-14) | none on any count: the runs agreed on all 100; the owner's final read is reported when it comes |
+| The 100 answers were labelled by three blind Codex runs in consensus, not by the owner, with disagreements to go to the owner (there were none) and the owner reviewing the final results | the owner's choice (2026-12-14) | none on any count: the runs agreed on all 100 |
 
 No outcome, test or threshold was changed after a count was read.
 
