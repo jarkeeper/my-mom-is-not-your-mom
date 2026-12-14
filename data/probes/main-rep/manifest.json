@@ -1,0 +1,11 @@
+{
+  "from": "main",
+  "histories": 80,
+  "note": "the first 40 C1 pairs of main, run again in independent mode (cache namespace 'replicate')",
+  "rejected": {},
+  "set": "main-rep",
+  "sha256": {
+    "bases.jsonl": "5c8c818b61f2f59ff0e7008ec4f93e88faa3697933e7e67f8fd65f5b29374e69",
+    "histories.jsonl": "769acacbfaab56c46676cec5563aa9457d0d74f23b383810ae33fe362b9e8bed"
+  }
+}
