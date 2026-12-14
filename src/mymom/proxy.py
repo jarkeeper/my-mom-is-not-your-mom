@@ -146,7 +146,7 @@ class Proxy:
         base = self.env[f"{prefix}_BASE_URL"].rstrip("/")
         sent = dict(body, model=entry.get("upstream_model", body["model"]))
         req = urllib.request.Request(
-            base + path, data=json.dumps(sent).encode(), method="POST",
+            base + path.removeprefix("/v1"), data=json.dumps(sent).encode(), method="POST",
             headers={"Content-Type": "application/json", "Authorization": f"Bearer {self.env[f'{prefix}_API_KEY']}"},
         )
         try:

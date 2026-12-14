@@ -22,6 +22,7 @@ class Upstream:
         self.calls = 0
         self.models = []
         self.auth = []
+        self.paths = []
         outer = self
 
         class H(BaseHTTPRequestHandler):
@@ -32,6 +33,7 @@ class Upstream:
                 outer.calls += 1
                 body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                 outer.models.append(body["model"])
+                outer.paths.append(self.path)
                 outer.auth.append(self.headers["Authorization"])
                 if "input" in body:
                     data = json.dumps({"data": [{"embedding": [0.1, 0.2]}], "usage": {"prompt_tokens": 5}}).encode()
@@ -156,5 +158,6 @@ def test_each_model_goes_to_its_own_upstream_with_its_upstream_name(tmp_path):
         assert r.status == 200
     assert chat_up.models == ["chat-1"] and chat_up.auth == ["Bearer k1"]
     assert embed_up.models == ["vendor/embed-1"] and embed_up.auth == ["Bearer k2"]
+    assert chat_up.paths == ["/v1/chat/completions"] and embed_up.paths == ["/v1/embeddings"]
     assert [r["provider"] for r in ledger.rows()] == ["fake", "other"]
     assert [r["model"] for r in ledger.rows()] == ["chat-1", "embed-1"]
