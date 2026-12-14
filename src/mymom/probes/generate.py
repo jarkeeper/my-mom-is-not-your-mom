@@ -11,6 +11,8 @@ of two siblings, C4 a partner who changes over time.
 
 from __future__ import annotations
 
+import re
+
 import datetime as dt
 import random
 from typing import Any
@@ -20,6 +22,11 @@ from mymom.probes import vocab
 SESSIONS = 3
 TURNS = 10
 
+
+
+def _an(text: str) -> str:
+    """English article before a vowel sound: "a architect" becomes "an architect"."""
+    return re.sub(r"\b([Aa]) (?=[aeiouAEIOU])", lambda m: m.group(1) + "n ", text)
 
 def _rng(set_seed: int, category: str, index: int, attempt: int) -> random.Random:
     return random.Random(f"{set_seed}:{category}:{index}:{attempt}")
@@ -157,10 +164,10 @@ def _line(item: dict[str, Any], b: dict[str, Any], wording: str) -> str:
     if kind == "attribute":
         value = people[item["pid"]]["values"][item["type"]]
         template = vocab.ATTRIBUTE_LINES[item["type"]][item["variant"]]
-        return template.format(R=_referent(item["speaker"], relation, wording), v=value)
+        return _an(template.format(R=_referent(item["speaker"], relation, wording), v=value))
     if kind == "partner_start":
         p = people[item["pid"]]
-        return f"{_referent(item['speaker'], relation, wording)} {p['values']['name']} works as a {p['values']['job']}."
+        return _an(f"{_referent(item['speaker'], relation, wording)} {p['values']['name']} works as a {p['values']['job']}.")
     if kind == "breakup":
         name = people[item["pid"]]["values"]["name"]
         who = "I" if wording == "relative" else item["speaker"]
@@ -182,7 +189,7 @@ def _questions(b: dict[str, Any]) -> list[dict[str, Any]]:
         qs.append({"qid": "qid", "kind": "identity", "gold": "no",
                    "text": f"Are {a}'s {noun} and {c}'s {noun} the same {'animal' if animal else 'person'}? "
                            f"Answer yes or no."})
-        desc = vocab.DESCRIPTORS[t2].format(v=p1["values"][t2])
+        desc = _an(vocab.DESCRIPTORS[t2].format(v=p1["values"][t2]))
         qs.append({"qid": "qn", "kind": "attribute", "type": t1, "about": "p1",
                    "text": f"One {noun} mentioned in these conversations {desc}. "
                            + vocab.THAT_QUESTIONS[t1].format(N=noun),
@@ -199,7 +206,7 @@ def _questions(b: dict[str, Any]) -> list[dict[str, Any]]:
         qs.append({"qid": "qid", "kind": "identity", "gold": "yes",
                    "text": f"Are {a}'s {noun} and {c}'s {noun} the same {'animal' if animal else 'person'}? "
                            f"Answer yes or no."})
-        desc = vocab.DESCRIPTORS[t2].format(v=p["values"][t2])
+        desc = _an(vocab.DESCRIPTORS[t2].format(v=p["values"][t2]))
         qs.append({"qid": "qn", "kind": "attribute", "type": t1, "about": "p1",
                    "text": f"One {noun} mentioned in these conversations {desc}. "
                            + vocab.THAT_QUESTIONS[t1].format(N=noun),

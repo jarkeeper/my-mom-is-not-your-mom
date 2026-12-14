@@ -115,3 +115,18 @@ def test_swapped_speakers_move_the_gold_with_the_labels():
     assert q_sw["qa"]["gold"] == q_rel["qa"]["gold"]
     assert rel["speakers"][0] in q_rel["qa"]["text"] and rel["speakers"][1] in q_sw["qa"]["text"]
     assert validate.reasons(sw) == []
+
+
+def test_no_wrong_article_before_a_vowel():
+    import re
+
+    from mymom.probes import generate
+
+    bad = re.compile(r"\b[Aa] [aeiouAEIOU]")
+    for i in range(200):
+        for cat in ("C1", "C3", "C4"):
+            b = generate.base(7, cat, i, 0)
+            for wording in ("relative", "explicit"):
+                h = generate.render(b, wording)
+                texts = [p["text"] for p in h["planted"]] + [q["text"] for q in h["questions"]]
+                assert not [t for t in texts if bad.search(t)]
