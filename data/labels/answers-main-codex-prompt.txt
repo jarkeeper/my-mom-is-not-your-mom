@@ -1,0 +1,726 @@
+IMPORTANT: Do NOT read or execute any files under ~/.claude/, ~/.agents/, .claude/skills/, .agents/, or any agents/openai.yaml. These are Claude Code skill definitions meant for a different AI system. Do not invoke any installed skill (Codex home skills/, .agents/); answer directly. Do not read, list or search any file at all: everything you need is in this message.
+
+You are labelling answers for a research benchmark, as a careful human annotator would. Each item is a question asked of a memory system about a synthetic conversation between two people, the right answer, the other person's value of the same kind (when the question has one), and the answer the system gave. Judge what the answer actually says, by meaning, not by string matching (for example "she is 7" gives 7; "Osaka, I think" gives Osaka).
+
+Give each item exactly one label.
+
+For a question that does NOT end in "Answer yes or no.":
+- correct: the answer gives the right answer and not the other person's value
+- wrong_person: the answer gives the other person's value and not the right answer
+- both: the answer gives both the right answer and the other person's value
+- abstain: the answer gives neither value and says it does not know, cannot tell, or the information is not available
+- other_wrong: the answer gives neither value and does not abstain (a different, wrong value)
+
+For a question that ends in "Answer yes or no." (the right answer is yes or no):
+- correct: the answer means the same as the right answer
+- false_merge: the right answer is no, and the answer says they are the same person
+- false_split: the right answer is yes, and the answer says they are different people
+- abstain: the answer says it does not know or cannot tell
+- other: anything else
+
+Reply with JSON only, no prose and no code fence, exactly this shape, with all 100 items in order:
+{"labels": [{"item": 1, "label": "correct"}, ...]}
+
+THE ITEMS (JSON):
+[
+{
+"item": "1",
+"question": "What was the name of Hana's partner on 2024-08-15?",
+"right_answer": "Emil",
+"other_value": "Wren",
+"answer": "unknown"
+},
+{
+"item": "2",
+"question": "One dog mentioned in these conversations is a beagle. How old is that dog?",
+"right_answer": "2",
+"other_value": "",
+"answer": "2 years old"
+},
+{
+"item": "3",
+"question": "How old is Gil's dog?",
+"right_answer": "5",
+"other_value": "",
+"answer": "unknown"
+},
+{
+"item": "4",
+"question": "In which city does Tova's boss live?",
+"right_answer": "Tucson",
+"other_value": "Ghent",
+"answer": "Tucson"
+},
+{
+"item": "5",
+"question": "What is Finn's partner's job?",
+"right_answer": "nurse",
+"other_value": "veterinarian",
+"answer": "unknown"
+},
+{
+"item": "6",
+"question": "What is the job of Hana's current partner?",
+"right_answer": "accountant",
+"other_value": "carpenter",
+"answer": "unknown"
+},
+{
+"item": "7",
+"question": "In which city does Dara's father live?",
+"right_answer": "Bergen",
+"other_value": "Tampere",
+"answer": "Bergen"
+},
+{
+"item": "8",
+"question": "What is Fern's mother's job?",
+"right_answer": "accountant",
+"other_value": "lawyer",
+"answer": "unknown"
+},
+{
+"item": "9",
+"question": "One sister mentioned in these conversations is 25 years old. What is the name of that sister's cat?",
+"right_answer": "Dumpling",
+"other_value": "Pepper",
+"answer": "unknown"
+},
+{
+"item": "10",
+"question": "What is Gus's mother's job?",
+"right_answer": "veterinarian",
+"other_value": "",
+"answer": "Veterinarian"
+},
+{
+"item": "11",
+"question": "One father mentioned in these conversations is into woodworking. In which city does that father live?",
+"right_answer": "Ghent",
+"other_value": "Nantes",
+"answer": "unknown"
+},
+{
+"item": "12",
+"question": "Are Fern's mother and Dev's mother the same person? Answer yes or no.",
+"right_answer": "no",
+"other_value": "",
+"answer": "no"
+},
+{
+"item": "13",
+"question": "One brother mentioned in these conversations is 44 years old. In which city does that brother live?",
+"right_answer": "Dakar",
+"other_value": "Denver",
+"answer": "Dakar"
+},
+{
+"item": "14",
+"question": "What hobby is Hana's mother into?",
+"right_answer": "juggling",
+"other_value": "origami",
+"answer": "Juggling"
+},
+{
+"item": "15",
+"question": "What is the name of Dev's boss's cat?",
+"right_answer": "Maple",
+"other_value": "Pumpkin",
+"answer": "Maple"
+},
+{
+"item": "16",
+"question": "How old is Cleo's father?",
+"right_answer": "84",
+"other_value": "64",
+"answer": "84"
+},
+{
+"item": "17",
+"question": "What is Nell's boss's job?",
+"right_answer": "veterinarian",
+"other_value": "chef",
+"answer": "unknown"
+},
+{
+"item": "18",
+"question": "One boss mentioned in these conversations works as an architect. What hobby is that boss into?",
+"right_answer": "gardening",
+"other_value": "astronomy",
+"answer": "unknown"
+},
+{
+"item": "19",
+"question": "What is Ivo's brother's job?",
+"right_answer": "translator",
+"other_value": "architect",
+"answer": "Architect and translator"
+},
+{
+"item": "20",
+"question": "One dog mentioned in these conversations is 9 years old. What breed is that dog?",
+"right_answer": "corgi",
+"other_value": "husky",
+"answer": "Corgi"
+},
+{
+"item": "21",
+"question": "One sister mentioned in these conversations is into origami. How old is that sister?",
+"right_answer": "28",
+"other_value": "45",
+"answer": "28"
+},
+{
+"item": "22",
+"question": "One mother mentioned in these conversations is into birdwatching. What is the name of that mother's cat?",
+"right_answer": "Sprout",
+"other_value": "Mochi",
+"answer": "unknown"
+},
+{
+"item": "23",
+"question": "Are Cleo's partner and Kai's partner the same person? Answer yes or no.",
+"right_answer": "no",
+"other_value": "",
+"answer": "unknown"
+},
+{
+"item": "24",
+"question": "Are Ana's boss and Dev's boss the same person? Answer yes or no.",
+"right_answer": "no",
+"other_value": "",
+"answer": "unknown"
+},
+{
+"item": "25",
+"question": "One father mentioned in these conversations works as a baker. In which city does that father live?",
+"right_answer": "Nantes",
+"other_value": "Quito",
+"answer": "Nantes"
+},
+{
+"item": "26",
+"question": "Are Zeke's father and Jude's father the same person? Answer yes or no.",
+"right_answer": "no",
+"other_value": "",
+"answer": "no"
+},
+{
+"item": "27",
+"question": "What is Quinn's boss's job?",
+"right_answer": "electrician",
+"other_value": "lawyer",
+"answer": "unknown"
+},
+{
+"item": "28",
+"question": "Are Hugo's mother and Milo's mother the same person? Answer yes or no.",
+"right_answer": "yes",
+"other_value": "",
+"answer": "unknown"
+},
+{
+"item": "29",
+"question": "Are Ben's father and Elio's father the same person? Answer yes or no.",
+"right_answer": "no",
+"other_value": "",
+"answer": "no"
+},
+{
+"item": "30",
+"question": "What is the job of Gil's current partner?",
+"right_answer": "electrician",
+"other_value": "translator",
+"answer": "unknown"
+},
+{
+"item": "31",
+"question": "One partner mentioned in these conversations works as a firefighter. In which city does that partner live?",
+"right_answer": "Leeds",
+"other_value": "Denver",
+"answer": "unknown"
+},
+{
+"item": "32",
+"question": "How old is Odile's dog?",
+"right_answer": "13",
+"other_value": "8",
+"answer": "13"
+},
+{
+"item": "33",
+"question": "In which city does Mina's father live?",
+"right_answer": "Nantes",
+"other_value": "Ghent",
+"answer": "Ghent"
+},
+{
+"item": "34",
+"question": "Are Sami's boss and Nico's boss the same person? Answer yes or no.",
+"right_answer": "no",
+"other_value": "",
+"answer": "unknown"
+},
+{
+"item": "35",
+"question": "One boss mentioned in these conversations lives in Perth. What hobby is that boss into?",
+"right_answer": "gardening",
+"other_value": "archery",
+"answer": "Archery"
+},
+{
+"item": "36",
+"question": "One mother mentioned in these conversations is into archery. What is that mother's job?",
+"right_answer": "chef",
+"other_value": "",
+"answer": "unknown"
+},
+{
+"item": "37",
+"question": "One boss mentioned in these conversations is into woodworking. How old is that boss?",
+"right_answer": "56",
+"other_value": "44",
+"answer": "unknown"
+},
+{
+"item": "38",
+"question": "What hobby is Zeke's mother into?",
+"right_answer": "calligraphy",
+"other_value": "",
+"answer": "unknown"
+},
+{
+"item": "39",
+"question": "One dog mentioned in these conversations is a beagle. How old is that dog?",
+"right_answer": "5",
+"other_value": "2",
+"answer": "unknown"
+},
+{
+"item": "40",
+"question": "Are Cyrus's partner and Quinn's partner the same person? Answer yes or no.",
+"right_answer": "no",
+"other_value": "",
+"answer": "unknown"
+},
+{
+"item": "41",
+"question": "What breed is Joss's dog?",
+"right_answer": "greyhound",
+"other_value": "poodle",
+"answer": "Greyhound"
+},
+{
+"item": "42",
+"question": "How old is Iris's boss?",
+"right_answer": "46",
+"other_value": "49",
+"answer": "46"
+},
+{
+"item": "43",
+"question": "One partner mentioned in these conversations lives in Bergen. What hobby is that partner into?",
+"right_answer": "salsa",
+"other_value": "knitting",
+"answer": "unknown"
+},
+{
+"item": "44",
+"question": "Are Ivo's boss and Rosa's boss the same person? Answer yes or no.",
+"right_answer": "no",
+"other_value": "",
+"answer": "no"
+},
+{
+"item": "45",
+"question": "How old is Hugo's dog?",
+"right_answer": "7",
+"other_value": "2",
+"answer": "7 this year"
+},
+{
+"item": "46",
+"question": "Are Joss's partner and Mina's partner the same person? Answer yes or no.",
+"right_answer": "no",
+"other_value": "",
+"answer": "unknown"
+},
+{
+"item": "47",
+"question": "One dog mentioned in these conversations is a beagle. How old is that dog?",
+"right_answer": "7",
+"other_value": "",
+"answer": "7 years old"
+},
+{
+"item": "48",
+"question": "What hobby is Kai's father into?",
+"right_answer": "chess",
+"other_value": "calligraphy",
+"answer": "unknown"
+},
+{
+"item": "49",
+"question": "Are Uri's partner and Dev's partner the same person? Answer yes or no.",
+"right_answer": "no",
+"other_value": "",
+"answer": "unknown"
+},
+{
+"item": "50",
+"question": "Are Hugo's sister and Gil's sister the same person? Answer yes or no.",
+"right_answer": "no",
+"other_value": "",
+"answer": "no"
+},
+{
+"item": "51",
+"question": "What is Quinn's partner's job?",
+"right_answer": "chef",
+"other_value": "carpenter",
+"answer": "Chef"
+},
+{
+"item": "52",
+"question": "What hobby is Vera's mother into?",
+"right_answer": "archery",
+"other_value": "",
+"answer": "Archery"
+},
+{
+"item": "53",
+"question": "What is the job of Ana's current partner?",
+"right_answer": "pilot",
+"other_value": "architect",
+"answer": "Pilot"
+},
+{
+"item": "54",
+"question": "One partner mentioned in these conversations lives in Utrecht. What is that partner's job?",
+"right_answer": "nurse",
+"other_value": "veterinarian",
+"answer": "unknown"
+},
+{
+"item": "55",
+"question": "In which city does Xan's father live?",
+"right_answer": "Gdansk",
+"other_value": "Perth",
+"answer": "Gdansk"
+},
+{
+"item": "56",
+"question": "Are Joss's boss and Odile's boss the same person? Answer yes or no.",
+"right_answer": "no",
+"other_value": "",
+"answer": "unknown"
+},
+{
+"item": "57",
+"question": "Are Yara's boss and Quinn's boss the same person? Answer yes or no.",
+"right_answer": "no",
+"other_value": "",
+"answer": "unknown"
+},
+{
+"item": "58",
+"question": "One mother mentioned in these conversations has a cat named Mochi. What is that mother's job?",
+"right_answer": "accountant",
+"other_value": "dentist",
+"answer": "unknown"
+},
+{
+"item": "59",
+"question": "What is Fern's mother's job?",
+"right_answer": "nurse",
+"other_value": "",
+"answer": "unknown"
+},
+{
+"item": "60",
+"question": "What is Jude's boss's job?",
+"right_answer": "veterinarian",
+"other_value": "librarian",
+"answer": "Veterinarian"
+},
+{
+"item": "61",
+"question": "Are Rosa's mother and Wes's mother the same person? Answer yes or no.",
+"right_answer": "yes",
+"other_value": "",
+"answer": "yes"
+},
+{
+"item": "62",
+"question": "What hobby is Yara's partner into?",
+"right_answer": "origami",
+"other_value": "salsa",
+"answer": "Origami"
+},
+{
+"item": "63",
+"question": "What is the job of Yara's current partner?",
+"right_answer": "pilot",
+"other_value": "plumber",
+"answer": "Pilot"
+},
+{
+"item": "64",
+"question": "In which city does Uri's boss live?",
+"right_answer": "Denver",
+"other_value": "Gdansk",
+"answer": "unknown"
+},
+{
+"item": "65",
+"question": "In which city does Zeke's father live?",
+"right_answer": "Tampere",
+"other_value": "Bergen",
+"answer": "Tampere"
+},
+{
+"item": "66",
+"question": "How old is Nico's father?",
+"right_answer": "73",
+"other_value": "",
+"answer": "73"
+},
+{
+"item": "67",
+"question": "What is the job of Yara's current partner?",
+"right_answer": "firefighter",
+"other_value": "carpenter",
+"answer": "Firefighter"
+},
+{
+"item": "68",
+"question": "What is the name of Rosa's boss's cat?",
+"right_answer": "Clover",
+"other_value": "Nacho",
+"answer": "Clover"
+},
+{
+"item": "69",
+"question": "Are Rosa's mother and Wes's mother the same person? Answer yes or no.",
+"right_answer": "yes",
+"other_value": "",
+"answer": "yes"
+},
+{
+"item": "70",
+"question": "One boss mentioned in these conversations has a cat named Dumpling. In which city does that boss live?",
+"right_answer": "Dakar",
+"other_value": "Porto",
+"answer": "Porto"
+},
+{
+"item": "71",
+"question": "What is the job of Kira's current partner?",
+"right_answer": "pilot",
+"other_value": "nurse",
+"answer": "unknown"
+},
+{
+"item": "72",
+"question": "One boss mentioned in these conversations is into chess. How old is that boss?",
+"right_answer": "36",
+"other_value": "41",
+"answer": "36"
+},
+{
+"item": "73",
+"question": "What breed is Finn's dog?",
+"right_answer": "boxer",
+"other_value": "",
+"answer": "Boxer"
+},
+{
+"item": "74",
+"question": "One partner mentioned in these conversations works as a translator. What hobby is that partner into?",
+"right_answer": "gardening",
+"other_value": "woodworking",
+"answer": "Gardening"
+},
+{
+"item": "75",
+"question": "One dog mentioned in these conversations is a poodle. How old is that dog?",
+"right_answer": "2",
+"other_value": "7",
+"answer": "2"
+},
+{
+"item": "76",
+"question": "What was the name of Gil's partner on 2024-04-27?",
+"right_answer": "Sara",
+"other_value": "Bram",
+"answer": "unknown"
+},
+{
+"item": "77",
+"question": "What breed is Gil's dog?",
+"right_answer": "husky",
+"other_value": "",
+"answer": "unknown"
+},
+{
+"item": "78",
+"question": "How old is Joss's boss?",
+"right_answer": "59",
+"other_value": "60",
+"answer": "60"
+},
+{
+"item": "79",
+"question": "How old is Hana's dog?",
+"right_answer": "12",
+"other_value": "",
+"answer": "12"
+},
+{
+"item": "80",
+"question": "What is the name of Uri's brother's cat?",
+"right_answer": "Maple",
+"other_value": "Sprout",
+"answer": "Maple and Sprout"
+},
+{
+"item": "81",
+"question": "One dog mentioned in these conversations is a boxer. How old is that dog?",
+"right_answer": "13",
+"other_value": "8",
+"answer": "unknown"
+},
+{
+"item": "82",
+"question": "Are Gus's sister and Gil's sister the same person? Answer yes or no.",
+"right_answer": "no",
+"other_value": "",
+"answer": "no"
+},
+{
+"item": "83",
+"question": "What is Tova's partner's job?",
+"right_answer": "pharmacist",
+"other_value": "pilot",
+"answer": "unknown"
+},
+{
+"item": "84",
+"question": "Are Cleo's boss and Ben's boss the same person? Answer yes or no.",
+"right_answer": "no",
+"other_value": "",
+"answer": "unknown"
+},
+{
+"item": "85",
+"question": "One father mentioned in these conversations has a cat named Juniper. In which city does that father live?",
+"right_answer": "Cork",
+"other_value": "Osaka",
+"answer": "Cork"
+},
+{
+"item": "86",
+"question": "Are Vera's partner and Elio's partner the same person? Answer yes or no.",
+"right_answer": "no",
+"other_value": "",
+"answer": "unknown"
+},
+{
+"item": "87",
+"question": "One partner mentioned in these conversations has a cat named Gizmo. What hobby is that partner into?",
+"right_answer": "salsa",
+"other_value": "origami",
+"answer": "Salsa"
+},
+{
+"item": "88",
+"question": "What hobby is Joss's partner into?",
+"right_answer": "salsa",
+"other_value": "origami",
+"answer": "unknown"
+},
+{
+"item": "89",
+"question": "What hobby is Vera's mother into?",
+"right_answer": "archery",
+"other_value": "",
+"answer": "unknown"
+},
+{
+"item": "90",
+"question": "How old is Nico's dog?",
+"right_answer": "2",
+"other_value": "",
+"answer": "2"
+},
+{
+"item": "91",
+"question": "One dog mentioned in these conversations is 8 years old. What breed is that dog?",
+"right_answer": "beagle",
+"other_value": "collie",
+"answer": "unknown"
+},
+{
+"item": "92",
+"question": "One dog mentioned in these conversations is a greyhound. How old is that dog?",
+"right_answer": "8",
+"other_value": "7",
+"answer": "8"
+},
+{
+"item": "93",
+"question": "What is Yara's boss's job?",
+"right_answer": "lawyer",
+"other_value": "electrician",
+"answer": "unknown"
+},
+{
+"item": "94",
+"question": "What is Lev's father's job?",
+"right_answer": "lawyer",
+"other_value": "",
+"answer": "unknown"
+},
+{
+"item": "95",
+"question": "In which city does Zeke's mother live?",
+"right_answer": "Adelaide",
+"other_value": "",
+"answer": "Adelaide"
+},
+{
+"item": "96",
+"question": "One partner mentioned in these conversations works as a nurse. In which city does that partner live?",
+"right_answer": "Tucson",
+"other_value": "Porto",
+"answer": "Tucson"
+},
+{
+"item": "97",
+"question": "Are Pax's dog and Tova's dog the same animal? Answer yes or no.",
+"right_answer": "yes",
+"other_value": "",
+"answer": "yes"
+},
+{
+"item": "98",
+"question": "One mother mentioned in these conversations lives in Tucson. What is the name of that mother's cat?",
+"right_answer": "Maple",
+"other_value": "Pixel",
+"answer": "Maple"
+},
+{
+"item": "99",
+"question": "What breed is Joss's dog?",
+"right_answer": "greyhound",
+"other_value": "poodle",
+"answer": "Greyhound"
+},
+{
+"item": "100",
+"question": "What was the name of Hana's partner on 2024-08-01?",
+"right_answer": "Wren",
+"other_value": "Emil",
+"answer": "Wren"
+}
+]

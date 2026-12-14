@@ -6,8 +6,8 @@ one speaker and "my mom is a pilot" said by another are facts about two differen
 
 Status: the confirmatory run is done (`docs/results.md`). Mem0, Graphiti and Cognee all file a referent two
 speakers each call "my X" as one person, or under the wrong speaker, more often than when the owner is named;
-Graphiti most (write errors in 39 of 120 histories against 3). One check, a hand-labelled sample of answers, is
-still open. The design is `docs/design.md`, the preregistration `docs/plan.md`, the census of how often such
+Graphiti most (write errors in 39 of 120 histories against 3). The check of the answer scorer on a blind labelled sample is
+now done (agreement 100 of 100). The design is `docs/design.md`, the preregistration `docs/plan.md`, the census of how often such
 references occur `docs/census.md`.
 
 ```bash
