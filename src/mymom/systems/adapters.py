@@ -35,6 +35,7 @@ for _var, _value in {
     "GRAPHITI_TELEMETRY_ENABLED": "false",
     "TELEMETRY_DISABLED": "1",
     "ANONYMIZED_TELEMETRY": "False",
+    "COGNEE_SKIP_CONNECTION_TEST": "true",
 }.items():
     os.environ.setdefault(_var, _value)
 

@@ -20,6 +20,8 @@ CONFIG = {
 class Upstream:
     def __init__(self):
         self.calls = 0
+        self.models = []
+        self.auth = []
         outer = self
 
         class H(BaseHTTPRequestHandler):
@@ -29,6 +31,15 @@ class Upstream:
             def do_POST(self):
                 outer.calls += 1
                 body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                outer.models.append(body["model"])
+                outer.auth.append(self.headers["Authorization"])
+                if "input" in body:
+                    data = json.dumps({"data": [{"embedding": [0.1, 0.2]}], "usage": {"prompt_tokens": 5}}).encode()
+                    self.send_response(200)
+                    self.send_header("Content-Length", str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
                 payload = {"choices": [{"message": {"content": f"echo {body['messages'][-1]['content']}"}}],
                            "usage": {"prompt_tokens": 100, "completion_tokens": 10}}
                 data = json.dumps(payload).encode()
@@ -127,3 +138,23 @@ def test_namespaces_do_not_share_answers(setup):
     _, url2 = make(namespace="rep2")
     post(url2, chat("hi"))
     assert up.calls == 2
+
+
+def test_each_model_goes_to_its_own_upstream_with_its_upstream_name(tmp_path):
+    chat_up, embed_up = Upstream(), Upstream()
+    config = dict(CONFIG, embedding={"model": "embed-1", "input_per_m": 100.0, "env": "OTHER",
+                                     "provider": "other", "upstream_model": "vendor/embed-1"})
+    env = {"UPSTREAM_BASE_URL": chat_up.url, "UPSTREAM_API_KEY": "k1",
+           "OTHER_BASE_URL": embed_up.url, "OTHER_API_KEY": "k2"}
+    ledger = px.Ledger(tmp_path / "ledger.csv")
+    p = px.Proxy(config, env, tmp_path / "cache", ledger, "s", 1.0, "main", False)
+    url = f"http://127.0.0.1:{px.serve(p, 0).server_port}/v1"
+    assert post(url, chat("hi"))[0] == 200
+    req = urllib.request.Request(url + "/embeddings", data=json.dumps({"model": "embed-1", "input": ["x"]}).encode(),
+                                 method="POST", headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req) as r:
+        assert r.status == 200
+    assert chat_up.models == ["chat-1"] and chat_up.auth == ["Bearer k1"]
+    assert embed_up.models == ["vendor/embed-1"] and embed_up.auth == ["Bearer k2"]
+    assert [r["provider"] for r in ledger.rows()] == ["fake", "other"]
+    assert [r["model"] for r in ledger.rows()] == ["chat-1", "embed-1"]

@@ -10,7 +10,8 @@
 - **One model**: a request naming any model other than the pinned chat or embedding model is refused (HTTP 400),
   so no system can quietly use another model.
 
-The upstream base URL and key come from `.env` (`UPSTREAM_BASE_URL`, `UPSTREAM_API_KEY`), which git ignores; the
+The upstream base URL and key come from `.env` (`UPSTREAM_BASE_URL`, `UPSTREAM_API_KEY`, or another prefix a model
+names with `env`, such as `OPENROUTER_`), which git ignores; the
 key is never written anywhere else. Standard library only.
 """
 
@@ -129,17 +130,24 @@ class Proxy:
         file.write_text(json.dumps({"path": path, "request": body, "response": response}, sort_keys=True))
         self.ledger.append({
             "date": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-            "provider": self.config["provider"], "model": model, "input_tokens": inp, "output_tokens": out,
+            "provider": self.models[model].get("provider", self.config["provider"]), "model": model, "input_tokens": inp, "output_tokens": out,
             "cost_usd": f"{self.cost(model, inp, out):.8f}", "step": self.step, "namespace": self.namespace,
             "key": key[:16],
         })
         return 200, response
 
+    def upstream(self, model: str) -> str:
+        """The `.env` prefix of a model's upstream: `UPSTREAM` unless its config names another (`env`)."""
+        return self.models[model].get("env", "UPSTREAM")
+
     def forward(self, path: str, body: dict[str, Any]) -> tuple[int, dict[str, Any]]:
-        base = self.env["UPSTREAM_BASE_URL"].rstrip("/")
+        entry = self.models[body["model"]]
+        prefix = self.upstream(body["model"])
+        base = self.env[f"{prefix}_BASE_URL"].rstrip("/")
+        sent = dict(body, model=entry.get("upstream_model", body["model"]))
         req = urllib.request.Request(
-            base + path, data=json.dumps(body).encode(), method="POST",
-            headers={"Content-Type": "application/json", "Authorization": f"Bearer {self.env['UPSTREAM_API_KEY']}"},
+            base + path, data=json.dumps(sent).encode(), method="POST",
+            headers={"Content-Type": "application/json", "Authorization": f"Bearer {self.env[f'{prefix}_API_KEY']}"},
         )
         try:
             with urllib.request.urlopen(req, timeout=300) as r:
@@ -211,9 +219,12 @@ def main(argv: list[str]) -> int:
         print("config/models.json is not approved by the owner: only --offline may run", file=sys.stderr)
         return 2
     env = read_env(ROOT / ".env")
-    env.update({k: v for k, v in os.environ.items() if k.startswith("UPSTREAM_")})
-    if not a.offline and not (env.get("UPSTREAM_BASE_URL") and env.get("UPSTREAM_API_KEY")):
-        print("proxy: UPSTREAM_BASE_URL and UPSTREAM_API_KEY must be set in .env", file=sys.stderr)
+    config = load_config()
+    prefixes = {m.get("env", "UPSTREAM") for m in (config["chat"], config["embedding"])}
+    env.update({k: v for k, v in os.environ.items() if any(k.startswith(f"{p}_") for p in prefixes)})
+    missing = [f"{p}_{n}" for p in sorted(prefixes) for n in ("BASE_URL", "API_KEY") if not env.get(f"{p}_{n}")]
+    if not a.offline and missing:
+        print(f"proxy: {', '.join(missing)} must be set in .env", file=sys.stderr)
         return 1
     proxy = Proxy(load_config(), env, ROOT / "cache", Ledger(ROOT / "ledger.csv"), a.step, a.estimate,
                   a.namespace, a.offline)
