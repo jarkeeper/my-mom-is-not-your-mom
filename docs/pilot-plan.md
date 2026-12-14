@@ -27,3 +27,25 @@ After `price`, before `pilot`:
 After `pilot`: per arm and category, the tables of `make results`; the twin discordance on C1 cross-attribution
 (the b and c of the paired table) per system, which sets the confirmatory size in `docs/plan.md` by the rule in
 `docs/design.md`; and every failure by kind.
+
+## Price check (2026-12-14)
+
+Ran 2 histories (`c1-0000`, both twins) on each of the 7 paid arms: 198 calls, **$0.034**, no failures. Both
+OpenAI keys on hand had expired, so chat goes through OpenRouter as `openai/gpt-6-luna` at the same price; a
+structured Responses API call works through it, so Graphiti runs on its default client.
+
+- Seconds a history: Mem0 about 33, Cognee about 51, Graphiti about 19; the baselines a few.
+- Every system's store is readable. Mem0 keeps the speaker on each memory ("Kira's brother has a cat named Tofu").
+  Cognee files `kiras brother` and `elios brother` as separate entities. Graphiti does too, but named one entity
+  "Kira's cat Tofu" for the brother's cat: an ownership slip at the write stage, which the store analysis counts.
+- Cognee's retrieved context holds its graph facts and also the raw transcript chunks it stored: its reader sees
+  some original turns. That is Cognee's own design, reported with its results.
+- Mem0 stamps some memories with the day of the run instead of the session date.
+- Fixed after the check: the Cognee adapter kept the result record's ids in the retrieved text; it now keeps the
+  context only. Cognee was run again on the two histories ($0.0015).
+- **Probe weakness found:** the identity question ("Are Kira's brother and Elio's brother the same person?")
+  gets "unknown" from most arms, the oracle included. As worded it measures the reader's caution, not a merge.
+  The confirmatory set words it so the text settles it; the pilot keeps the frozen wording.
+
+Estimate for `pilot` (the other 38 histories on all 7 arms): about $0.0024 a run, 266 runs, **$0.65**. Run with an
+estimate of $0.80, so the proxy stops it at $1.20.

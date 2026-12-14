@@ -211,6 +211,8 @@ def _flatten(context: Any) -> str:
     if isinstance(context, str):
         return context
     if isinstance(context, dict):
+        if "search_result" in context:  # a result record: keep its context, not its ids
+            return _flatten(context["search_result"])
         return "\n".join(_flatten(v) for v in context.values())
     if isinstance(context, (list, tuple)):
         return "\n".join(_flatten(v) for v in context)

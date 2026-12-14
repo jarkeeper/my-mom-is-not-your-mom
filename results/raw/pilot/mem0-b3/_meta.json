@@ -1,0 +1,38 @@
+{
+  "arm": "mem0-b3",
+  "date": "2026-12-13",
+  "models": {
+    "approved": true,
+    "approved_on": "2026-12-14",
+    "cap_usd": 40.0,
+    "chat": {
+      "env": "OPENROUTER",
+      "input_per_m": 0.1,
+      "model": "gpt-6-luna",
+      "output_per_m": 0.5,
+      "provider": "openrouter",
+      "reader_params": {
+        "max_completion_tokens": 2000
+      },
+      "upstream_model": "openai/gpt-6-luna"
+    },
+    "embedding": {
+      "dims": 1536,
+      "env": "OPENROUTER",
+      "input_per_m": 0.02,
+      "model": "text-embedding-3-small",
+      "output_per_m": 0.0,
+      "provider": "openrouter",
+      "upstream_model": "openai/text-embedding-3-small"
+    },
+    "graphiti_client": "openai",
+    "provider": "openrouter"
+  },
+  "set": "pilot",
+  "versions": {
+    "cognee": "1.6.13",
+    "graphiti-core": "0.32.1",
+    "mem0ai": "2.2.1",
+    "openai": "3.68.0"
+  }
+}
