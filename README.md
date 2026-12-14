@@ -16,5 +16,13 @@ make test                 # offline
 make results              # every table rebuilt from results/raw, no model call
 ```
 
-The study uses two public datasets, the Friends character-identification annotations and LoCoMo. Neither is
-redistributed here; their licences and sources will be stated before release.
+## Licence
+
+- **Code** (`src/`, `tests/`, `scripts/`, `config/`, `Makefile`, `pyproject.toml`): Apache License 2.0, in
+  `LICENSE`.
+- **Generated data** (`data/probes/`, `data/labels/`, `results/`, `ledger.csv`): Creative Commons Attribution 4.0
+  International (CC BY 4.0), in `LICENSE-DATA`.
+
+The study also uses two public datasets, the Friends character-identification annotations and LoCoMo. Neither is
+redistributed here, and neither licence above covers them: `results/census.csv` holds only counts computed from
+them, and each keeps its own licence and source, to be stated before release.
