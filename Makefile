@@ -11,5 +11,8 @@ leakcheck:
 hooks:
 	printf '#!/bin/sh\nexec uv run python scripts/leakcheck.py\n' > .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
 
+census:
+	$(PY) -m mymom.census
+
 results:
-	uv run python -I -m mymom.score
+	$(PY) -m mymom.score
