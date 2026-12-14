@@ -66,6 +66,29 @@ def build(name: str, seed: int, counts: dict[str, int]) -> dict:
     return manifest
 
 
+def swap(name: str) -> dict:
+    """Freeze `<name>-swap`: every C1 base of the set with the speaker labels exchanged, relative wording only."""
+    folder = PROBES / f"{name}-swap"
+    if (folder / "manifest.json").exists():
+        raise SystemExit(f"{folder} is frozen")
+    swapped = [generate.swap_speakers(b) for b in bases(name) if b["category"] == "C1"]
+    histories = [generate.render(b, "relative") for b in swapped]
+    bad = [h["id"] for h in histories if validate.reasons(h)]
+    if bad:
+        raise SystemExit(f"swapped histories fail the validator: {bad[:5]}")
+    folder.mkdir(parents=True, exist_ok=True)
+    with open(folder / "bases.jsonl", "w") as f:
+        for b in swapped:
+            f.write(json.dumps(b, sort_keys=True) + "\n")
+    with open(folder / "histories.jsonl", "w") as f:
+        for h in histories:
+            f.write(json.dumps(h, sort_keys=True) + "\n")
+    manifest = {"set": f"{name}-swap", "from": name, "histories": len(histories), "rejected": {},
+                "sha256": {p: sha256(folder / p) for p in ("bases.jsonl", "histories.jsonl")}}
+    (folder / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+    return manifest
+
+
 def load(name: str) -> list[dict]:
     folder = PROBES / name
     manifest = json.loads((folder / "manifest.json").read_text())
@@ -88,10 +111,15 @@ def main(argv: list[str]) -> int:
         b.add_argument(f"--{c}", type=int, default=0)
     c = sub.add_parser("check")
     c.add_argument("name")
+    s = sub.add_parser("swap", help="the swapped-speaker control: C1 relative histories of a set, labels exchanged")
+    s.add_argument("name")
     args = parser.parse_args(argv)
     if args.command == "build":
         counts = {k.upper(): getattr(args, k) for k in ("c1", "c3", "c4") if getattr(args, k)}
         print(json.dumps(build(args.name, args.seed, counts), indent=2))
+        return 0
+    if args.command == "swap":
+        print(json.dumps(swap(args.name), indent=2))
         return 0
     histories = load(args.name)
     bad = {h["id"]: validate.reasons(h) for h in histories if validate.reasons(h)}

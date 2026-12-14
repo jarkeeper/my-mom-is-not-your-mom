@@ -61,6 +61,8 @@ def score_one(arm: str, history: dict[str, Any], result: dict[str, Any]) -> dict
 def load_results(folder: Path) -> dict[str, dict[str, Any]]:
     out = {}
     for path in sorted(folder.glob("*.json")):
+        if path.name.startswith("_"):
+            continue
         record = json.loads(path.read_text())
         out[record["id"]] = record
     return out

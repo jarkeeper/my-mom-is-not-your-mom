@@ -1,0 +1,11 @@
+{
+  "arm": "fake-split",
+  "date": "2026-12-13",
+  "set": "pilot",
+  "versions": {
+    "cognee": "1.6.13",
+    "graphiti-core": "0.32.1",
+    "mem0ai": "2.2.1",
+    "openai": "3.68.0"
+  }
+}
