@@ -1,0 +1,12 @@
+{
+  "asked": 20,
+  "from": "main",
+  "histories": 40,
+  "left_out": [],
+  "model": "gpt-6-luna",
+  "set": "main-modelfiller",
+  "sha256": {
+    "bases.jsonl": "d61364cff75bdbf6049e57ad750b3a5caa3b1f0f34c119d2256a2792756da9af",
+    "histories.jsonl": "fffa0591ed16c480c620bff1563dc3db8b2f9bafbb8337aef9332fa1b1444117"
+  }
+}
