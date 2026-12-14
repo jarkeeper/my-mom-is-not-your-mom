@@ -4,7 +4,17 @@ A benchmark for one question: when agent memory systems store facts from a conve
 merge or misfile people referred to by who is speaking ("my mom", "you", "we")? "My mom is a nurse" said by
 one speaker and "my mom is a pilot" said by another are facts about two different people.
 
-Status: design stage. Nothing here is a result yet.
+Status: the confirmatory run is done (`docs/results.md`). Mem0, Graphiti and Cognee all file a referent two
+speakers each call "my X" as one person, or under the wrong speaker, more often than when the owner is named;
+Graphiti most (write errors in 39 of 120 histories against 3). One check, a hand-labelled sample of answers, is
+still open. The design is `docs/design.md`, the preregistration `docs/plan.md`, the census of how often such
+references occur `docs/census.md`.
+
+```bash
+uv sync --all-groups      # the package, its tests and the three pinned systems
+make test                 # offline
+make results              # every table rebuilt from results/raw, no model call
+```
 
 The study uses two public datasets, the Friends character-identification annotations and LoCoMo. Neither is
 redistributed here; their licences and sources will be stated before release.

@@ -1,0 +1,6 @@
+arm,category,outcome,pairs,relative,explicit,diff,lo,hi,b_rel_only,c_exp_only,p
+graphiti,C1,xattr,20,2,0,0.1,0.0,0.25,2,0,0.5
+graphiti,C1,all_correct,20,4,12,-0.4,-0.65,-0.15,1,9,0.021484375
+graphiti,C1,qid_correct,20,8,14,-0.3,-0.5,-0.1,0,6,0.03125
+graphiti,C1,write_error,20,3,0,0.15,0.0,0.3,3,0,0.25
+graphiti,C1,write_merge,20,2,0,0.1,0.0,0.25,2,0,0.5
