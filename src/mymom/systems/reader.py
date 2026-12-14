@@ -45,9 +45,10 @@ def reader_messages(material: list[str], question: str) -> list[dict[str, str]]:
 def answer(material: list[str], question: str) -> str | None:
     """The reader's answer, or None when the call failed (scored as `failure`, never as wrong)."""
     try:
+        chat = config()["chat"]
+        params = chat.get("reader_params", {"temperature": 0, "max_tokens": 40})
         r = client().chat.completions.create(
-            model=config()["chat"]["model"], temperature=0, max_tokens=40,
-            messages=reader_messages(material, question),
+            model=chat["model"], messages=reader_messages(material, question), **params,
         )
         return (r.choices[0].message.content or "").strip()
     except Exception:

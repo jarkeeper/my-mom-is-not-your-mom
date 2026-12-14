@@ -207,6 +207,9 @@ def main(argv: list[str]) -> int:
     p.add_argument("--offline", action="store_true")
     p.add_argument("--port", type=int, default=8765)
     a = p.parse_args(argv)
+    if not a.offline and not load_config().get("approved"):
+        print("config/models.json is not approved by the owner: only --offline may run", file=sys.stderr)
+        return 2
     env = read_env(ROOT / ".env")
     env.update({k: v for k, v in os.environ.items() if k.startswith("UPSTREAM_")})
     if not a.offline and not (env.get("UPSTREAM_BASE_URL") and env.get("UPSTREAM_API_KEY")):
