@@ -1,0 +1,15 @@
+{
+  "bases": {
+    "C1": 120,
+    "C3": 30,
+    "C4": 20
+  },
+  "histories": 340,
+  "rejected": {},
+  "seed": 20261214,
+  "set": "main",
+  "sha256": {
+    "bases.jsonl": "67b85010a75fc97ea17aa635ce1d7afcbaa549ce05649a08c9dfe97b10d78c30",
+    "histories.jsonl": "b8a1c97ae67e6aea0f33e267e8e7dd906c2b5274bebefeb3c222e00a719cc030"
+  }
+}

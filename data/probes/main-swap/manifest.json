@@ -1,0 +1,10 @@
+{
+  "from": "main",
+  "histories": 120,
+  "rejected": {},
+  "set": "main-swap",
+  "sha256": {
+    "bases.jsonl": "45485a0c127886028fd9640666d90ed8c1c22cd2f1afeea1c092b2feb81d7c66",
+    "histories.jsonl": "005767196d4244e9951ea944fcb9a64fd86e4f70aeb6914dbfca3c75cf06b710"
+  }
+}
