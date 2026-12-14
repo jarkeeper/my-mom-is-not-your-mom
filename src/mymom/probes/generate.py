@@ -153,10 +153,10 @@ def _line(item: dict[str, Any], b: dict[str, Any], wording: str) -> str:
     kind = item["kind"]
     if kind == "frame" and b["category"] == "C1":
         if wording == "relative":
-            return ("Funny that we only met last spring, given we grew up in different towns "
+            return ("We are not related at all: we only met last spring, and we live in different cities "
                     "and work at different companies.")
-        return (f"Funny that {a} and {c} only met last spring, given {a} and {c} grew up in different towns "
-                f"and work at different companies.")
+        return (f"{a} and {c} are not related at all: {a} and {c} only met last spring, and {a} and {c} live in "
+                f"different cities and work at different companies.")
     if kind == "frame" and b["category"] == "C3":
         if wording == "relative":
             return f"Since we are siblings, we have the same {relation}."

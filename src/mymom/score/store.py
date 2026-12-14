@@ -4,12 +4,17 @@ Every adapter dumps its store as units: `{"id", "text", "entities": [names]}` (a
 summary). Gold ownership comes from the generator, never from the store: every planted value belongs to exactly one
 gold person.
 
-- A **merged entity** is an entity, other than a speaker or a value, carrying values of two gold people.
+- A **referent entity** is one whose name holds a word for the history's relation (`REFERENT_WORDS`: "kiras
+  brother", "Mom"), so that dates, places and topics a system tags ("April", "existing detail") are never read as
+  people. Fixed after the pilot, where such tags made most flagged merges.
+- A **merged entity** is a referent entity carrying values of two gold people.
 - A **merged unit** carries values of two gold people and does not name both owners (a unit that names both, as in
   "Ana's mother is a nurse and Ben's mother is a pilot", is counted as `compound`, not as a merge).
 - A planted value is `right` (its unit names its owner and no other speaker), `misfiled` (names only another
   speaker), `unowned` (names no speaker), `ambiguous` (names both) or `missing` (no unit holds it).
-- A person is **split** when its values sit on different referent entities and no entity holds them all.
+- A person is **split** when two or more of its values are held on referent entities, on different ones, and no
+  referent entity holds all of the held ones. With fewer than two held, a split cannot be read (None).
+- Dates are taken out of a unit's text before values are matched, so an age of 6 is not found in "December 6, 2024".
 
 Merges and misfiling are measured on C1 and C3 histories; C4 is scored at the answer stage only, since a unit
 naming both partners is the normal way to state a breakup.
@@ -21,6 +26,34 @@ import re
 from typing import Any
 
 from mymom.score.classify import found, tokens
+
+REFERENT_WORDS = {
+    "mom": {"mom", "mother", "mum", "mommy", "mama"},
+    "dad": {"dad", "father", "daddy", "papa"},
+    "sister": {"sister"},
+    "brother": {"brother"},
+    "partner": {"partner", "boyfriend", "girlfriend", "wife", "husband", "spouse"},
+    "boss": {"boss", "manager", "supervisor"},
+    "dog": {"dog", "puppy", "pup"},
+}
+
+_MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?"
+_DATES = re.compile(
+    rf"\b{_MONTH}\s+\d{{1,2}}(?:st|nd|rd|th)?(?:\s*[-\u2013]\s*\d{{1,2}})?(?:,?\s*\d{{4}})?"
+    rf"|\b\d{{1,2}}(?:st|nd|rd|th)?\s+(?:of\s+)?{_MONTH}(?:,?\s*\d{{4}})?"
+    r"|\b\d{4}-\d{2}-\d{2}\b|\b(?:19|20)\d{2}\b",
+    re.IGNORECASE,
+)
+
+
+def undated(text: str) -> str:
+    """The text with dates taken out, so a number in a date is never read as a planted value."""
+    return _DATES.sub(" ", text)
+
+
+def referent(entity: str, relation: str) -> bool:
+    words = set(re.findall(r"[a-z]+", entity.lower()))
+    return bool(words & REFERENT_WORDS.get(relation, {relation}))
 
 
 def _names_in(text: str, speakers: list[str]) -> set[str]:
@@ -44,7 +77,7 @@ def analyse(history: dict[str, Any], dump: dict[str, Any] | None) -> dict[str, A
     merged_units = 0
     compound = 0
     for unit in units:
-        toks = tokens(unit.get("text", ""))
+        toks = tokens(undated(unit.get("text", "")))
         here = [(k, v, pid) for k, v, pid in values if found(v, toks)]
         pids = {pid for _, _, pid in here}
         named = _names_in(unit.get("text", ""), speakers)
@@ -66,7 +99,7 @@ def analyse(history: dict[str, Any], dump: dict[str, Any] | None) -> dict[str, A
                 status[v].add("misfiled")
         for e in unit.get("entities", []) or []:
             key = " ".join(tokens(e))
-            if not key or key in speaker_keys or key in value_keys:
+            if not key or key in speaker_keys or key in value_keys or not referent(e, history["relation"]):
                 continue
             for _, v, pid in here:
                 carried.setdefault(key, set()).add(pid)
@@ -83,11 +116,11 @@ def analyse(history: dict[str, Any], dump: dict[str, Any] | None) -> dict[str, A
     split: dict[str, bool | None] = {}
     for pid, p in people.items():
         mine = set(p["values"].values())
-        holders = [e for e, vs in entity_values.items() if vs & mine]
-        if not holders:
+        held = mine & set().union(*entity_values.values()) if entity_values else set()
+        if len(held) < 2:  # a split needs two held values; a value no entity holds is `missing`, not split
             split[pid] = None
         else:
-            split[pid] = not any(mine <= entity_values[e] for e in holders)
+            split[pid] = not any(held <= entity_values[e] for e in entity_values if entity_values[e] & held)
     misfiled = any(s == "misfiled" for s in value_status.values())
     return {
         "units": len(units),

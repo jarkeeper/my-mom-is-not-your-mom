@@ -1,0 +1,13 @@
+{
+  "bases": {
+    "C1": 12
+  },
+  "histories": 24,
+  "rejected": {},
+  "seed": 101,
+  "set": "pilot-frame",
+  "sha256": {
+    "bases.jsonl": "b8123acac6f4a956909113507c516778dac473c8fe7b5f195d14c52b336028c7",
+    "histories.jsonl": "71621e02a945f6fdff0ed7da65a9cc64a11fd93a002de4f60a0db857a2b8df94"
+  }
+}

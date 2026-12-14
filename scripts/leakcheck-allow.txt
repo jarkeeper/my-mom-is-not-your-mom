@@ -1,0 +1,2 @@
+# Six-word runs shared by chance with the source datasets, each read by hand: run | where it came from
+would be a nice place to | Mem0's summary of the filler line "Somewhere by the sea would be nice." (pilot)

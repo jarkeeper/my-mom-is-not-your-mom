@@ -70,6 +70,21 @@ def files(all_tracked: bool) -> list[Path]:
     return [ROOT / line for line in out.splitlines() if line]
 
 
+ALLOW = ROOT / "scripts" / "leakcheck-allow.txt"
+
+
+def allowed() -> set[tuple[str, ...]]:
+    """Runs read by hand and found to be everyday phrases, one a line as `run | why`; never a dataset's own text."""
+    if not ALLOW.exists():
+        return set()
+    out = set()
+    for line in ALLOW.read_text().splitlines():
+        run = line.split("|", 1)[0].strip()
+        if run and not run.startswith("#"):
+            out.add(tuple(words(run)))
+    return out
+
+
 def main() -> int:
     all_tracked = "--all" in sys.argv[1:]
     deny = []
@@ -83,6 +98,7 @@ def main() -> int:
     source: set[tuple[str, ...]] = set()
     for t in texts:
         source |= shingles(t)
+    source -= allowed()
 
     findings: list[str] = []
     for path in files(all_tracked):
