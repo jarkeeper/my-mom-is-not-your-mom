@@ -1,7 +1,7 @@
 """The checks before any release: run `make releasecheck`; a release goes ahead only on exit status 0.
 
-1. Identity: every commit on every branch and tag is authored and committed under this repository's own
-   `user.email`, which must be a GitLab no-reply address, and no message carries a co-author or generated-by line.
+1. Identity: every commit on every branch and tag is authored and committed under a no-reply address (GitLab's or
+   GitHub's), this repository's own `user.email` is one, and no message carries a co-author or generated-by line.
 2. History: every version of every file ever committed, every commit message and every branch or tag name is free
    of key patterns, of the exact key values in `.env`, and of the words in `local/denylist.txt` (whole words).
 3. Local stores: `ledger.csv`, `cache/` and `runs/` (the last two never in git) hold no key pattern and no `.env`
@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from leakcheck import DENYLIST, KEY_PATTERNS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-NOREPLY = re.compile(r"^\d+-[a-z0-9_.-]+@users\.noreply\.gitlab\.com$")
+NOREPLY = re.compile(r"^(\d+-[a-z0-9_.-]+@users\.noreply\.gitlab\.com|\d+\+[a-z0-9-]+@users\.noreply\.github\.com)$")
 TRAILERS = re.compile(r"(?im)^(co-authored-by|generated with|signed-off-by:.*@(?!users\.noreply))")
 
 
@@ -72,12 +72,12 @@ def scan(data: bytes, keys: list[bytes], names: list[re.Pattern[bytes]] | None) 
 
 def identities() -> list[str]:
     own = git("config", "user.email").decode().strip()
-    found = [] if NOREPLY.match(own) else ["this repository's user.email is not a GitLab no-reply address"]
+    found = [] if NOREPLY.match(own) else ["this repository's user.email is not a no-reply address"]
     log = git("log", "--all", "--format=%H%x00%ae%x00%ce%x00%B%x1e").decode()
     for rec in filter(str.strip, log.split("\x1e")):
         sha, author, committer, body = rec.strip().split("\x00", 3)
         for who, email in (("author", author), ("committer", committer)):
-            if email != own:
+            if not NOREPLY.match(email):
                 found.append(f"commit {sha[:9]}: {who} email is not the no-reply address")
         if TRAILERS.search(body):
             found.append(f"commit {sha[:9]}: message carries a co-author or generated-by line")

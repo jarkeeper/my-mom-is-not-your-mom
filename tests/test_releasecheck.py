@@ -32,3 +32,10 @@ def test_denylisted_words_match_whole_words_only():
     names = [re.compile(rb"(?i)(?<![a-z0-9])word(?![a-z0-9])")]
     assert found(b"a Word here", names=names)
     assert not found(b"swordfish", names=names)
+
+
+def test_only_gitlab_and_github_no_reply_addresses_pass():
+    assert releasecheck.NOREPLY.match("12345-someone@users.noreply.gitlab.com")
+    assert releasecheck.NOREPLY.match("12345+someone@users.noreply.github.com")
+    assert not releasecheck.NOREPLY.match("someone@example.com")
+    assert not releasecheck.NOREPLY.match("someone@users.noreply.github.com.example.com")
